@@ -4,73 +4,85 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>สอบถามและสั่งซื้อ | ร้านณธสิษฐ์ เฟอร์นิเจอร์</title>
-  <style>
-    /* CSS เล็กน้อยเพื่อให้ทดลองบนมือถือได้สะดวก */
-    body { font-family: system-ui, Tahoma, sans-serif; margin: 0; padding: 1rem; line-height: 1.5; max-width: 720px; margin-inline: auto; }
-    label { display: block; margin-top: 1rem; font-weight: 600; }
-    input, select, textarea, button { font-size: 1rem; width: 100%; box-sizing: border-box; padding: .6rem; margin-top: .25rem; }
-    button { margin-top: 1.5rem; min-height: 48px; background: #0f766e; color: #fff; border: 0; border-radius: 8px; cursor: pointer; }
-    fieldset { margin-top: 1rem; border-radius: 8px; }
-    fieldset label { display: flex; gap: .5rem; align-items: center; font-weight: 400; margin-top: .5rem; }
-    fieldset input { width: auto; margin-top: 0; }
-    footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; }
-  </style>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header>
-    <h1>สอบถามและสั่งซื้อสินค้า</h1>
-    <p><a href="index.html">กลับหน้าแรก</a></p>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1>สอบถามและสั่งซื้อสินค้า</h1>
+      <nav aria-label="เมนูหลัก">
+        <ul class="nav-list">
+          <li><a href="index.html">หน้าแรก</a></li>
+          <li><a href="index.html#products">สินค้าแนะนำ</a></li>
+          <li><a href="order.html">สอบถาม/สั่งซื้อ</a></li>
+          <li><a href="index.html#contact">ติดต่อร้าน</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
-  <p>กรุณากรอกข้อมูลด้านล่าง ร้านจะติดต่อกลับเพื่อยืนยันรายละเอียดและขนาดสินค้า</p>
+  <main class="container form-container">
+    <section class="order-form" aria-labelledby="order-title">
+      <h2 id="order-title" class="section-title">แบบฟอร์มสอบถามและสั่งซื้อ</h2>
+      <p>กรุณากรอกข้อมูลด้านล่าง ร้านจะติดต่อกลับเพื่อยืนยันรายละเอียดและขนาดสินค้า</p>
 
-    <form action="#" method="post">
-    
-      <!-- 1. ชื่อ-นามสกุล (type="text") -->
-      <label for="fullname">ชื่อ-นามสกุล *</label>
-      <input id="fullname" name="fullname" type="text" autocomplete="name" required>
+      <form action="#" method="post">
+        <!-- 1. ชื่อ-นามสกุล (type="text") -->
+        <label for="fullname">ชื่อ-นามสกุล *</label>
+        <input id="fullname" name="fullname" type="text" autocomplete="name" required>
 
-      <!-- 2. เบอร์โทรศัพท์ (type="tel" + pattern) -->
-      <label for="phone">เบอร์โทรศัพท์ * (ตัวเลข 9-10 หลัก)</label>
-      <input id="phone" name="phone" type="tel" autocomplete="tel" pattern="0[0-9]{8,9}" title="กรุณากรอกเบอร์โทรศัพท์ขึ้นต้นด้วย 0 จำนวน 9-10 หลัก" placeholder="0812345678" required>
+        <!-- 2. เบอร์โทรศัพท์ (type="tel" + pattern) -->
+        <label for="phone">เบอร์โทรศัพท์ * (ตัวเลข 9-10 หลัก)</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" pattern="0[0-9]{8,9}" title="กรุณากรอกเบอร์โทรศัพท์ขึ้นต้นด้วย 0 จำนวน 9-10 หลัก" placeholder="0812345678" required>
 
-      <!-- 3. อีเมล (type="email") -->
-      <label for="email">อีเมล (ไม่บังคับ)</label>
-      <input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com">
+        <!-- 3. อีเมล (type="email") -->
+        <label for="email">อีเมล (ไม่บังคับ)</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com">
 
-      <!-- 4. สินค้าที่สนใจ (select) -->
-      <label for="product">สินค้าที่สนใจ *</label>
-      <select id="product" name="product" required>
-        <option value="">-- เลือกสินค้าที่สนใจ --</option>
-        <option value="p1-400">โต๊ะอาหารไม้สัก รุ่น NT-001 (12,900 บาท)</option>
-        <option value="p2-400">ตู้ข้างไม้สัก รุ่น NT-002 (7,500 บาท)</option>
-        <option value="p3-400">เตียงนอนไม้สัก ขนาด 6 ฟุต รุ่น NT-003 (15,900 บาท)</option>
-      </select>
+        <!-- 4. สินค้าที่สนใจ (select) -->
+        <label for="product">สินค้าที่สนใจ *</label>
+        <select id="product" name="product" required>
+          <option value="">-- เลือกสินค้าที่สนใจ --</option>
+          <option value="p1-400">โต๊ะอาหารไม้สัก รุ่น NT-001 (12,900 บาท)</option>
+          <option value="p2-400">ตู้ข้างไม้สัก รุ่น NT-002 (7,500 บาท)</option>
+          <option value="p3-400">เตียงนอนไม้สัก ขนาด 6 ฟุต รุ่น NT-003 (15,900 บาท)</option>
+          <option value="p4-400">ชุดโต๊ะทำงานไม้สัก รุ่น NT-004 (9,800 บาท)</option>
+        </select>
 
-      <!-- 5. จำนวน (type="number" + inputmode="numeric") -->
-      <label for="qty">จำนวน (ชิ้น) *</label>
-      <input id="qty" name="qty" type="number" inputmode="numeric" min="1" max="20" value="1" required>
+        <!-- 5. จำนวน (type="number" + inputmode="numeric") -->
+        <label for="qty">จำนวน (ชิ้น) *</label>
+        <input id="qty" name="qty" type="number" inputmode="numeric" min="1" max="20" value="1" required>
 
-      <!-- 6. ช่องทางติดต่อกลับ (fieldset + legend + radio) -->
-      <fieldset>
-        <legend>ช่องทางติดต่อกลับ *</legend>
-        <label><input type="radio" name="contact_channel" value="phone" checked> โทรศัพท์</label>
-        <label><input type="radio" name="contact_channel" value="line"> Line</label>
-      </fieldset>
+        <!-- 6. ช่องทางติดต่อกลับ (fieldset + legend + radio) -->
+        <fieldset>
+          <legend>ช่องทางติดต่อกลับ *</legend>
+          <label class="radio-label">
+            <input type="radio" name="contact_channel" value="phone" checked>
+            โทรศัพท์
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="contact_channel" value="line">
+            Line
+          </label>
+        </fieldset>
 
-      <!-- 7. ข้อความเพิ่มเติม / ที่อยู่จัดส่ง (textarea) -->
-      <label for="message">ข้อความเพิ่มเติม (เช่น สอบถามขนาดพื้นที่จัดวาง หรือระบุที่อยู่จัดส่ง)</label>
-      <textarea id="message" name="message" rows="3" autocomplete="street-address" placeholder="เช่น สนใจโต๊ะอาหารไม้สัก รุ่น NT-001 ต้องการสอบถามค่าจัดส่ง"></textarea>
+        <!-- 7. ข้อความเพิ่มเติม / ที่อยู่จัดส่ง (textarea) -->
+        <label for="message">ข้อความเพิ่มเติม (เช่น สอบถามขนาดพื้นที่จัดวาง หรือระบุที่อยู่จัดส่ง)</label>
+        <textarea id="message" name="message" rows="3" autocomplete="street-address" placeholder="เช่น สนใจโต๊ะอาหารไม้สัก รุ่น NT-001 ต้องการสอบถามค่าจัดส่ง"></textarea>
 
-      <button type="submit">ส่งข้อมูลสอบถาม / สั่งซื้อ</button>
-    </form>
+        <button type="submit" class="btn">ส่งข้อมูลสอบถาม / สั่งซื้อ</button>
+      </form>
+    </section>
   </main>
 
-  <footer>
-    <address>
-      ติดต่อด่วน ร้านณธสิษฐ์ เฟอร์นิเจอร์ โทร <a href="tel:0631756989">063-175-6989</a>
-    </address>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <address>
+        <strong>ร้านณธสิษฐ์ เฟอร์นิเจอร์ จังหวัดกาญจนบุรี</strong>
+        <span>โทร <a href="tel:0631756989">063-175-6989</a></span>
+      </address>
+      <p><small>&copy; 2569 ร้านณธสิษฐ์ เฟอร์นิเจอร์</small></p>
+    </div>
   </footer>
 </body>
 </html>

@@ -4,35 +4,47 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="ร้านณธสิษฐ์เฟอร์นิเจอร์ จำหน่ายเฟอร์นิเจอร์ไม้จริง ไม้สักคุณภาพดี แข็งแรง เรียบง่าย">
-  <title>ร้านณธสิษฐ์เฟอร์นิเจอร์ / เฟอร์นิเจอร์ไม้จริง</title>
+  <title>ร้านณธสิษฐ์เฟอร์นิเจอร์ เฟอร์นิเจอร์ไม้จริง</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!-- ส่วนหัวของเว็บ: โลโก้และเมนูหลัก -->
-  <header>
-    <h1>ร้านณธสิษฐ์เฟอร์นิเจอร์</h1>
-    <nav aria-label="เมนูหลัก">
-      <ul>
-        <li><a href="index.html">หน้าแรก</a></li>
-        <li><a href="#products">สินค้าแนะนำ</a></li>
-        <li><a href="order.html">สอบถาม / สั่งซื้อ</a></li>
-        <li><a href="#contact">ติดต่อร้าน</a></li>
-      </ul>
-    </nav>
+  <!-- ส่วนหัวของเว็บ: ชื่อธุรกิจและเมนูหลัก -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1>ร้านณธสิษฐ์เฟอร์นิเจอร์</h1>
+      <nav aria-label="เมนูหลัก">
+        <ul class="nav-list">
+          <li><a href="index.html">หน้าแรก</a></li>
+          <li><a href="#products">สินค้าแนะนำ</a></li>
+          <li><a href="order.html">สอบถาม/สั่งซื้อ</a></li>
+          <li><a href="#contact">ติดต่อร้าน</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <!-- เนื้อหาหลักของหน้า มีได้เพียง 1 main ต่อหน้า -->
-  <main>
-    <!-- ส่วนแนะนำธุรกิจ -->
-    <section aria-labelledby="hero-title">
-      <h2 id="hero-title">อบอุ่นทุกมุมบ้าน เฟอร์นิเจอร์ไม้จริง</h2>
-      <p>แข็งแรง เรียบง่าย ใช้ได้ยาวนาน คัดสรรไม้สักคุณภาพ พร้อมระบุขนาดและรายละเอียดชัดเจน</p>
-      <a href="#products">เลือกชมสินค้า</a>
+  <main class="container">
+    <!-- ส่วนแนะนำธุรกิจ (Hero) -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <span class="hero-badge">เฟอร์นิเจอร์ไม้สักแท้ กาญจนบุรี</span>
+        <h2 id="hero-title">อบอุ่นทุกมุมบ้าน เฟอร์นิเจอร์ไม้จริง</h2>
+        <p>แข็งแรง เรียบง่าย ใช้ได้ยาวนาน คัดสรรไม้สักคุณภาพ พร้อมระบุขนาด กว้าง x ยาว x สูง และรายละเอียดชัดเจนก่อนตัดสินใจ</p>
+        <div class="hero-actions">
+          <a href="#products" class="btn">เลือกชมสินค้า</a>
+          <a href="order.html" class="btn btn-outline">สอบถาม/สั่งทำ</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="images/p0-400.png" alt="ชุดเฟอร์นิเจอร์ไม้สัก ร้านณธสิษฐ์ เฟอร์นิเจอร์" width="400" height="300">
+      </div>
     </section>
 
     <!-- ส่วนหมวดหมู่หลัก (ตาม Wireframe หน้าแรก) -->
-    <section id="categories" aria-labelledby="category-title">
-      <h2 id="category-title">หมวดหมู่หลัก</h2>
-      <ul>
+    <section id="categories" class="categories" aria-labelledby="category-title">
+      <h2 id="category-title" class="section-title">หมวดหมู่หลัก</h2>
+      <ul class="category-list">
         <li><a href="#products">ห้องนั่งเล่น</a></li>
         <li><a href="#products">ห้องครัว</a></li>
         <li><a href="#products">ห้องนอน</a></li>
@@ -41,50 +53,61 @@
       </ul>
     </section>
 
-    <!-- ส่วนรายการสินค้าแนะนำ -->
+    <!-- ส่วนรายการสินค้าแนะนำ (4 รายการ เพื่อให้เต็มแถว 4 คอลัมน์บนคอมพิวเตอร์) -->
     <section id="products" aria-labelledby="products-title">
-      <h2 id="products-title">สินค้าแนะนำ</h2>
-      <!-- article = เนื้อหาที่สมบูรณ์ในตัวเอง นำไปแสดงที่อื่นได้ เหมาะกับการ์ดสินค้า -->
-      <article>
-        <img src="images/p1-400.jpg" alt="โต๊ะอาหารไม้สัก รุ่น NT-001" width="400" height="300">
-        <h3>โต๊ะอาหารไม้สัก รุ่น NT-001</h3>
-        <p>ขนาด 150x80x75 ซม. | ชนิดไม้: ไม้สัก เหมาะสำหรับห้องครัวและห้องอาหาร</p>
-        <p><data value="12900">12,900 บาท</data></p>
-        <a href="order.html">สอบถาม / สั่งซื้อสินค้า</a>
-      </article>
+      <h2 id="products-title" class="section-title">สินค้าแนะนำ</h2>
+      <div class="product-grid">
+        <article class="card">
+          <img src="images/p1-400.jpg" alt="โต๊ะอาหารไม้สัก รุ่น NT-001" width="400" height="300">
+          <h3>โต๊ะอาหารไม้สัก รุ่น NT-001</h3>
+          <p>ขนาด 150x80x75 ซม. | ชนิดไม้: ไม้สัก เหมาะสำหรับห้องครัวและห้องอาหาร</p>
+          <p class="price"><data value="12900">12,900 บาท</data></p>
+          <a href="order.html" class="btn">สอบถาม/สั่งซื้อสินค้า</a>
+        </article>
 
-      <article>
-        <img src="images/p2-400.jpg" alt="ตู้ข้างไม้สัก รุ่น NT-002" width="400" height="300">
-        <h3>ตู้ข้างไม้สัก รุ่น NT-002</h3>
-        <p>ขนาด 80x45x90 ซม. | ชนิดไม้: ไม้สัก แข็งแรง เหมาะสำหรับจัดเก็บเสื้อผ้าไว้ให้เป็นระเบียบ</p>
-        <p><data value="7500">7,500 บาท</data></p>
-        <a href="order.html">สอบถาม / สั่งซื้อสินค้า</a>
-      </article>
+        <article class="card">
+          <img src="images/p2-400.jpg" alt="ตู้ข้างไม้สัก รุ่น NT-002" width="400" height="300">
+          <h3>ตู้ข้างไม้สัก รุ่น NT-002</h3>
+          <p>ขนาด 80x45x90 ซม. | ชนิดไม้: ไม้สัก แข็งแรง เหมาะสำหรับจัดเก็บเสื้อผ้าให้เป็นระเบียบ</p>
+          <p class="price"><data value="7500">7,500 บาท</data></p>
+          <a href="order.html" class="btn">สอบถาม / สั่งซื้อสินค้า</a>
+        </article>
 
-      <article>
-        <img src="images/p3-400.jpg" alt="เตียงนอนไม้สัก ขนาด 6 ฟุต รุ่น NT-003" width="400" height="300">
-        <h3>เตียงนอนไม้สัก ขนาด 6 ฟุต รุ่น NT-003</h3>
-        <p>ขนาด 180x200x100 ซม. | ชนิดไม้: ไม้สัก โครงสร้างแน่นหนา รองรับน้ำหนักได้ดี</p>
-        <p><data value="15900">15,900 บาท</data></p>
-        <a href="order.html">สอบถาม / สั่งซื้อสินค้า</a>
-      </article>
+        <article class="card">
+          <img src="images/p3-400.jpg" alt="เตียงนอนไม้สัก ขนาด 6 ฟุต รุ่น NT-003" width="400" height="300">
+          <h3>เตียงนอนไม้สัก ขนาด 6 ฟุต รุ่น NT-003</h3>
+          <p>ขนาด 180x200x100 ซม. | ชนิดไม้: ไม้สัก โครงสร้างแน่นหนา รองรับน้ำหนักได้ดี</p>
+          <p class="price"><data value="15900">15,900 บาท</data></p>
+          <a href="order.html" class="btn">สอบถาม / สั่งซื้อสินค้า</a>
+        </article>
+
+        <article class="card">
+          <img src="images/p4-400.png" alt="ชุดโต๊ะทำงานไม้สัก รุ่น NT-004" width="400" height="300">
+          <h3>ชุดโต๊ะทำงานไม้สัก รุ่น NT-004</h3>
+          <p>ขนาด 120x60x75 ซม. | ชนิดไม้: ไม้สัก ผิวเรียบเนียน ใช้งานได้ทั้งที่บ้านและสำนักงาน</p>
+          <p class="price"><data value="9800">9,800 บาท</data></p>
+          <a href="order.html" class="btn">สอบถาม / สั่งซื้อสินค้า</a>
+        </article>
+      </div>
     </section>
 
     <!-- เนื้อหาเสริม -->
-    <aside aria-labelledby="service-title">
+    <aside class="service-box" aria-labelledby="service-title">
       <h2 id="service-title">บริการของทางร้าน</h2>
-      <p>บริการให้คำปรึกษาเรื่องขนาดและชนิดไม้ก่อนสั่งซื้อ <strong>จัดส่งตรงถึงบ้าน</strong></p>
+      <p>บริการให้คำปรึกษาเรื่องขนาดและชนิดไม้ก่อนสั่งซื้อ <strong>จัดส่งตรงถึงบ้านทั่วจังหวัดกาญจนบุรีและพื้นที่ใกล้เคียง</strong></p>
     </aside>
   </main>
 
   <!-- ส่วนท้าย: ข้อมูลติดต่อ เบอร์โทรจริง และแผนที่ -->
-  <footer id="contact">
-    <address>
-      ร้านณธสิษฐ์ เฟอร์นิเจอร์ จังหวัดกาญจนบุรี<br>
-      โทร <a href="tel:0631756989">063-175-6989</a><br>
-      <a href="https://maps.google.com/?q=13.867858036233201,99.57155217666353">ดูแผนที่ร้านณธสิษฐ์ เฟอร์นิเจอร์</a>
-    </address>
-    <p><small>&copy; 2569 ร้านณธสิษฐ์ เฟอร์นิเจอร์</small></p>
+  <footer id="contact" class="site-footer">
+    <div class="container footer-inner">
+      <address>
+        <strong>ร้านณธสิษฐ์ เฟอร์นิเจอร์ จังหวัดกาญจนบุรี</strong>
+        <span>โทร <a href="tel:0631756989">063-175-6989</a></span>
+        <a href="https://maps.google.com/?q=13.867858036233201,99.57155217666353">ดูแผนที่ร้านณธสิษฐ์ เฟอร์นิเจอร์</a>
+      </address>
+      <p><small>&copy; 2569 ร้านณธสิษฐ์ เฟอร์นิเจอร์</small></p>
+    </div>
   </footer>
 </body>
 </html>

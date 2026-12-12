@@ -1,0 +1,482 @@
+/* =========================================
+   1. การตั้งค่าพื้นฐาน (Mobile-first Base)
+   ========================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #5c3a21;        /* สีหลักประจำธุรกิจ (น้ำตาลไม้เข้ม) */
+  --primary-dark: #432916;   /* สีเข้มขึ้นสำหรับ hover / โฟกัส */
+  --bg-page: #f7f4ef;        /* พื้นหลังโทนครีมอบอุ่น */
+  --bg-surface: #ffffff;     /* พื้นผิวการ์ด/กล่อง */
+  --bg-soft: #efe9e1;        /* พื้นหลังอ่อนสำหรับป้ายกำกับ/ส่วนท้าย */
+  --text-main: #1f2937;      /* สีตัวอักษรหลัก */
+  --text-muted: #4b5563;     /* สีตัวอักษรรอง */
+  --border-color: #dfd7cd;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-main);
+  background-color: var(--bg-page);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--primary);
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.section-title {
+  margin: 0 0 0.85rem;
+  font-size: 1.35rem;
+  color: var(--primary-dark);
+}
+
+/* ปุ่มและลิงก์กดง่าย สูงอย่างน้อย 44px บนมือถือ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  background-color: var(--primary);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  border: 2px solid var(--primary);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background-color: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+.btn-outline {
+  background-color: #ffffff;
+  color: var(--primary-dark);
+}
+
+.btn-outline:hover,
+.btn-outline:focus-visible {
+  background-color: var(--bg-soft);
+  color: var(--primary-dark);
+}
+
+/* =========================================
+   2. ส่วนหัวและเมนู (Flexbox มือถือ)
+   ========================================= */
+.site-header {
+  background-color: var(--primary);
+  color: #ffffff;
+  padding-block: 0.85rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.header-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.nav-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.85rem;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 8px;
+}
+
+.nav-list a:hover,
+.nav-list a:focus-visible {
+  background-color: var(--primary-dark);
+}
+
+/* =========================================
+   3. เนื้อหาหลัก Hero หมวดหมู่ และการ์ด
+   ========================================= */
+main {
+  padding-block: 1.75rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+/* มือถือ: ข้อความอยู่บนรูป */
+.hero {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  box-shadow: 0 4px 16px rgba(92, 58, 33, 0.06);
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background-color: var(--bg-soft);
+  color: var(--primary-dark);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.hero h2 {
+  margin: 0;
+  font-size: 1.65rem;
+  line-height: 1.3;
+  color: var(--primary-dark);
+}
+
+.hero p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.hero-media {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.hero-media img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 12px;
+}
+
+.category-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.category-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 1.1rem;
+  background-color: var(--bg-surface);
+  color: var(--primary-dark);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.category-list a:hover,
+.category-list a:focus-visible {
+  background-color: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+/* การ์ดสินค้า: มือถือ 1 ใบต่อแถว */
+.product-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.card {
+  flex: 0 0 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 1rem;
+  gap: 0.65rem;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(92, 58, 33, 0.1);
+}
+
+/* เห็นภาพสินค้าครบถ้วน ไม่ตัดขอบ และขนาดพอดีกับกรอบการ์ด */
+.card img {
+  width: 100%;
+  height: 165px;
+  object-fit: contain;
+  object-position: center;
+  background-color: var(--bg-soft);
+  border-radius: 10px;
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.35;
+  color: var(--primary-dark);
+}
+
+.card p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.card .price {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.card .btn {
+  width: 100%;
+}
+
+.service-box {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-left: 5px solid var(--primary);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.service-box h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--primary-dark);
+}
+
+.service-box p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* =========================================
+   4. หน้าฟอร์ม (order.html)
+   ========================================= */
+.form-container {
+  max-width: 720px;
+}
+
+.order-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 16px rgba(92, 58, 33, 0.06);
+}
+
+.order-form label {
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+
+.order-form input,
+.order-form select,
+.order-form textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.85rem;
+  font-family: inherit;
+  font-size: 1rem;
+  border: 1px solid #9ca3af;
+  border-radius: 8px;
+  background-color: #ffffff;
+}
+
+.order-form input:focus,
+.order-form select:focus,
+.order-form textarea:focus {
+  outline: 2px solid var(--primary);
+  border-color: var(--primary);
+}
+
+.order-form fieldset {
+  padding: 0.85rem 1rem;
+  border: 1px solid #9ca3af;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-weight: 400;
+  color: var(--text-main);
+}
+
+.radio-label input[type="radio"] {
+  width: auto;
+  min-height: auto;
+}
+
+.order-form button[type="submit"] {
+  min-height: 48px;
+  width: 100%;
+}
+
+/* =========================================
+   5. ส่วนท้าย (Footer)
+   ========================================= */
+.site-footer {
+  background-color: var(--bg-soft);
+  color: var(--text-main);
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.footer-inner address {
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.footer-inner address a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.footer-inner p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* =========================================
+   6. Media Queries (เรียงจากเล็กไปใหญ่ใช้ min-width เท่านั้น)
+   ========================================= */
+/* Breakpoint 1: แท็บเล็ต (>= 768px) ส่วนหัวซ้าย-ขวา, Hero ข้างกัน, การ์ด 3 ใบต่อแถว */
+@media (min-width: 768px) {
+  .header-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .hero {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem;
+  }
+
+  .hero-content {
+    flex: 1.15;
+  }
+
+  .hero-media {
+    flex: 0.85;
+  }
+
+  /* 3 การ์ดต่อแถว: ลบ gap 2 ช่อง (2 * 1.25rem = 2.5rem) แล้วหาร 3 */
+  .card {
+    flex: 0 0 calc((100% - 2.5rem) / 3);
+  }
+
+  /* ล็อกความสูงหัวข้อและคำอธิบายให้เสมอกันทุกใบเมื่อเรียงข้างกัน */
+  .card h3 {
+    min-height: calc(1.1rem * 1.35 * 2);
+  }
+
+  .card p:not(.price) {
+    min-height: calc(0.95rem * 1.5 * 4);
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+}
+
+/* Breakpoint 2: คอมพิวเตอร์ (>= 1200px) การ์ด 4 ใบต่อแถว */
+@media (min-width: 1200px) {
+  /* 4 การ์ดต่อแถว: ลบ gap 3 ช่อง (3 * 1.25rem = 3.75rem) แล้วหาร 4 */
+  .card {
+    flex: 0 0 calc((100% - 3.75rem) / 4);
+  }
+}
